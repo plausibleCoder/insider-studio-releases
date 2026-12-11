@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up Insider Studio</title>
+<meta name="description" content="Install Insider Studio on Windows, Mac and Android, sign in with Google, and keep your notes, calendar, resumes and files in sync across your devices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8eef0);--soft:light-dark(#5a6168,#9fb0b5);--rule:light-dark(#dfe3e6,#24343a);--teal:light-dark(#0b5d63,#5fc4cb);--panel:light-dark(#f3f7f7,#122126);--done:light-dark(#e7f2f1,#10302f);--note:light-dark(#fff6e0,#2a2412)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{border-bottom:1px solid var(--rule);padding-bottom:20px}
+h1{font:400 clamp(32px,5vw,48px)/1.05 "Libre Caslon Text",Georgia,serif;margin:0 0 12px}
+.lede{max-width:70ch;margin:0;color:var(--soft)}
+.lede b{color:var(--ink);font-weight:600}
+.note{margin:16px 0 0;padding:10px 14px;background:var(--note);border-radius:8px;font-size:15px;max-width:70ch}
+nav.scroll{display:flex;gap:8px;margin-top:18px;overflow-x:auto;padding-bottom:4px}
+nav.scroll a{flex:none;padding:8px 14px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;color:var(--ink);font-size:14px}
+nav.scroll a:hover{border-color:var(--teal);color:var(--teal)}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:28px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+h2.part{font:400 clamp(26px,3.5vw,34px)/1.1 "Libre Caslon Text",Georgia,serif;margin:36px 0 6px}
+h2.part:first-child{margin-top:0}
+.sub{color:var(--soft);margin:0 0 14px}
+.bar{height:6px;background:var(--rule);border-radius:3px;overflow:hidden;margin:8px 0 22px}
+.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .25s}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.prog{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--soft)}
+.prog b{font:700 20px "Libre Caslon Text",Georgia,serif;color:var(--ink)}
+ol.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.step{border-bottom:1px solid var(--rule);padding:18px 0 18px 56px;position:relative}
+.step.on{background:var(--done)}
+.step label{position:absolute;left:0;top:14px;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+.step input{width:24px;height:24px;accent-color:var(--teal);cursor:pointer}
+.step h3{font:700 19px/1.3 "Libre Caslon Text",Georgia,serif;margin:6px 0 8px}
+.step h3 span{color:var(--teal);margin-right:8px}
+.step.on h3{color:var(--soft)}
+.step ol,.step ul{margin:6px 0 0;padding-left:22px}
+.step li{margin:4px 0}
+.step p{margin:8px 0 0}
+.why{margin:10px 0 0;padding:10px 14px;background:var(--panel);border-left:3px solid var(--teal);font-size:15px;color:var(--soft)}
+.opt{color:var(--soft);font-size:15px}
+a{color:var(--teal)}
+code{font:14px ui-monospace,Consolas,monospace;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+aside h3{font:700 17px "Libre Caslon Text",Georgia,serif;margin:0 0 4px}
+aside p{font-size:14px;color:var(--soft);margin:0 0 14px}
+aside .box{border-top:1px solid var(--rule);padding-top:14px;margin-bottom:26px}
+.files{list-style:none;margin:0;padding:0;font-size:14px}
+.files li{padding:8px 0;border-bottom:1px solid var(--rule)}
+.files b{display:block;font-weight:600}
+.files span{color:var(--soft)}
+.val{border-top:1px solid var(--rule);padding:12px 0}
+.val small{display:block;font-size:13px;color:var(--soft);margin-bottom:4px}
+.val div{display:flex;gap:8px;align-items:center}
+.val code{flex:1;font-size:14px;padding:6px 8px}
+button,.btn{font:500 14px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--teal);background:var(--bg);color:var(--teal);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.btn.main{background:var(--teal);color:var(--bg);font-weight:600}
+button:hover{background:var(--panel)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.reset{margin-top:6px;border-color:var(--rule);color:var(--soft)}
+details.adv{border-top:1px solid var(--rule);margin-top:40px;padding-top:6px}
+details.adv summary{cursor:pointer;font:400 clamp(22px,3vw,28px)/1.2 "Libre Caslon Text",Georgia,serif;padding:12px 0;list-style-position:outside}
+section.trouble{border-top:1px solid var(--rule);margin-top:40px;padding-top:8px}
+section.trouble h2{font:400 clamp(26px,3.5vw,34px)/1.1 "Libre Caslon Text",Georgia,serif;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--rule)}
+th{font-size:13px;color:var(--soft);font-weight:600}
+td:first-child{width:38%;font-style:italic}
+.foot{font-size:14px;color:var(--soft);margin-top:20px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-style:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="band"><div class="wrap">
+<header>
+  <h1>Set up Insider Studio</h1>
+  <p class="lede">Install it on your <b>Windows PC, Mac and Android phone</b>, sign in with Google once on each, and your notes, calendar, tasks, resumes and saved files stay the same everywhere. Sync is optional: without signing in, everything stays on the one device.</p>
+  <p class="note" id="soon"><b>Coming in version 0.2.0:</b> the Android app, Google sign-in and sync between devices. Until it's out, the Windows and Mac steps work as usual and everything stays on each computer.</p>
+  <nav class="scroll" aria-label="On this page"><a href="#install">1. Install</a><a href="#sign-in">2. Sign in</a><a href="#link">3. Link your devices</a><a href="#what-syncs">What syncs</a><a href="#own-project">Your own Google project</a><a href="#trouble">If something goes wrong</a></nav>
+</header>
+
+<div class="grid">
+<main>
+  <div class="prog"><span><b id="n">0</b> of <span id="t">0</span> steps done</span><span id="pct">0%</span></div>
+  <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+
+  <h2 class="part" id="install">1. Install</h2>
+  <p class="sub">Pick the file for each device from the <a href="https://github.com/plausibleCoder/insider-studio-releases/releases/latest">latest release</a> (under Assets).</p>
+  <ol class="steps">
+    <li class="step" id="win"><label><input type="checkbox" aria-label="Windows installed"></label>
+      <h3><span>A</span>Windows PC</h3>
+      <p><b>With the installer</b> (recommended): open <code>InsiderStudio-Setup-…exe</code>. If Windows says <b>"Windows protected your PC"</b>, click <b>More info → Run anyway</b>. Click <b>Next</b> through the steps and <b>Finish</b>.</p>
+      <p><b>Without installing</b> (a USB stick, or a PC where you can't install): unzip <code>InsiderStudio-…-windows-portable.zip</code> anywhere and double-click <b>Insider Studio</b> inside the folder. It shares your notes and files with an installed copy.</p></li>
+    <li class="step" id="mac"><label><input type="checkbox" aria-label="Mac installed"></label>
+      <h3><span>B</span>Mac (Apple chip: M1 or newer)</h3>
+      <ol><li>Open the <code>.dmg</code> and drag <b>Insider Studio</b> onto <b>Applications</b>. (Or unzip the <code>…-mac-arm64.zip</code> and drag the app to Applications.)</li>
+      <li>Open it. The first time, macOS can't verify it: click <b>Done</b>, then <b>System Settings → Privacy &amp; Security → Open Anyway</b>.</li></ol>
+      <p class="opt">If macOS says the app "is damaged", run this once in Terminal, then open it again:</p>
+      <div class="val"><div><code id="xattr">xattr -dr com.apple.quarantine "/Applications/Insider Studio.app"</code><button type="button" data-copy="xattr">Copy</button></div></div></li>
+    <li class="step" id="android"><label><input type="checkbox" aria-label="Android installed"></label>
+      <h3><span>C</span>Android phone</h3>
+      <ol><li>On the phone, open the latest release page and tap <code>InsiderStudio-….apk</code> to download it.</li>
+      <li>Open the download. Android asks to <b>allow installing apps from this source</b> (your browser or Files): turn it on, go back, tap <b>Install</b>.</li>
+      <li>If Play Protect warns about an unknown app, tap <b>More details → Install anyway</b>. It's not on the Play Store yet.</li></ol>
+      <p class="why">The phone app has the tools that run on a phone: Notes, Calendar &amp; Tasks, Voice Recorder, PDF Toolkit, Scan to Text, Image Converter, QR, Colour and Text tools.</p></li>
+  </ol>
+
+  <h2 class="part" id="sign-in">2. Sign in with Google</h2>
+  <p class="sub">On every device you want in sync. It takes a few seconds; nothing to set up.</p>
+  <ol class="steps">
+    <li class="step" id="signin"><label><input type="checkbox" aria-label="Signed in"></label>
+      <h3><span>A</span>Sign in on each device</h3>
+      <ol><li>Open Insider Studio → <b>Settings</b> → <b>Google account</b> → <b>Sign in with Google</b>.</li>
+      <li>On a computer your browser opens: pick your account and click <b>Continue</b>, then go back to the app. On the phone, pick your account in the box that appears.</li></ol>
+      <p class="why">Insider Studio can only see and change the files it creates in your Google Drive, not the rest of your Drive, your mail or your photos. Remove its access any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p></li>
+  </ol>
+
+  <h2 class="part" id="link">3. Link your devices</h2>
+  <p class="sub">Your synced copies are encrypted with a recovery key that only your devices have. Each new device needs it once.</p>
+  <ol class="steps">
+    <li class="step" id="first"><label><input type="checkbox" aria-label="First device ready"></label>
+      <h3><span>A</span>On your first device</h3>
+      <ol><li><b>Settings → Sync across your devices</b>: turn it on and choose which tools to sync.</li>
+      <li>Click <b>Show recovery key</b> and keep a copy somewhere safe (a password manager, or printed). Without it, a new device can't open your copies, and nobody can recover it for you.</li></ol></li>
+    <li class="step" id="more"><label><input type="checkbox" aria-label="Other devices linked"></label>
+      <h3><span>B</span>On each other device</h3>
+      <ol><li>On the first device: <b>Settings → Sync across your devices → Add a device</b>. A QR code appears.</li>
+      <li>On the new device, after signing in: <b>Use a recovery key</b> → scan the QR code with the phone's camera, or type the key.</li>
+      <li>Click <b>Sync now</b>. Your notes and the rest arrive in a minute or two.</li></ol></li>
+  </ol>
+
+  <h2 class="part" id="what-syncs">What syncs, and how much space it takes</h2>
+  <ul>
+    <li><b>Notes</b>, <b>Calendar &amp; Tasks</b>, <b>Resume Builder</b> and the <b>Voice Recorder's recordings</b> sync both ways. If two devices change the same page, the newer change wins and the other is kept in that page's history.</li>
+    <li><b>Saved files</b> (PDFs, pictures, videos) show on every device, but large ones download only when you open them.</li>
+    <li>Everything is <b>compressed and then encrypted</b> on your device before it goes to Drive. Pictures in notes are shrunk to your chosen quality, a file is stored once however many times it appears, and only what changed is sent.</li>
+    <li>It all lives in one <b>Insider Studio</b> folder in your Drive and counts towards your Google storage. You can choose the tools to sync and a size limit for single files in Settings.</li>
+  </ul>
+
+  <details class="adv" id="own-project">
+    <summary>Advanced: use your own Google project instead</summary>
+    <p class="sub">Not needed: the app already has its own sign-in. Do this only if you'd rather the computer apps sign in through a Google project in your own account. The phone app always uses the built-in sign-in.</p>
+    <ol class="steps">
+      <li class="step" id="g1"><label><input type="checkbox" aria-label="Project created"></label>
+        <h3><span>1</span>Create a project and switch on Drive</h3>
+        <ol><li>Open <a href="https://console.cloud.google.com">console.cloud.google.com</a>, click the project picker (top left) → <b>New project</b>, name it, <b>Create</b>, then select it.</li>
+        <li>Menu ☰ → <b>APIs &amp; Services → Library</b> → <b>Google Drive API</b> → <b>Enable</b>.</li></ol></li>
+      <li class="step" id="g2"><label><input type="checkbox" aria-label="Consent screen done"></label>
+        <h3><span>2</span>Describe the app and choose access</h3>
+        <ol><li>Menu ☰ → <b>Google Auth Platform → Get started</b>: an app name, your email, Audience <b>External</b>, your email again, agree, <b>Create</b>. Don't upload a logo (it triggers a review).</li>
+        <li><b>Data Access → Add or remove scopes</b>: tick <code>…/auth/drive.file</code>, <code>openid</code>, <code>…/auth/userinfo.email</code> → <b>Update → Save</b>.</li></ol></li>
+      <li class="step" id="g3"><label><input type="checkbox" aria-label="Published"></label>
+        <h3><span>3</span>Publish it</h3>
+        <p><b>Audience → Publish app → Confirm</b>, so it says <b>In production</b>.</p>
+        <p class="why">In Testing, Google signs you out every 7 days. With only Drive's per-app access, publishing needs no review.</p></li>
+      <li class="step" id="g4"><label><input type="checkbox" aria-label="Client made"></label>
+        <h3><span>4</span>Make a Desktop client and give it to the app</h3>
+        <ol><li><b>Clients → Create client</b>, type <b>Desktop app</b> (not Web application), <b>Create</b>, then <b>Download JSON</b>.</li>
+        <li>In Insider Studio: <b>Settings → Google account → Advanced: use your own Google client</b> → choose the downloaded file → <b>Sign in with Google</b>.</li></ol></li>
+    </ol>
+  </details>
+</main>
+
+<aside>
+  <div class="box">
+    <h3>Downloads</h3>
+    <p>All on the <a href="https://github.com/plausibleCoder/insider-studio-releases/releases/latest">latest release</a> page, under Assets.</p>
+    <ul class="files">
+      <li><b>Windows installer</b><span>InsiderStudio-Setup-&lt;version&gt;.exe</span></li>
+      <li><b>Windows, no install</b><span>InsiderStudio-&lt;version&gt;-windows-portable.zip</span></li>
+      <li><b>Mac (Apple chip)</b><span>InsiderStudio-&lt;version&gt;-mac-arm64.dmg or .zip</span></li>
+      <li><b>Android</b><span>InsiderStudio-&lt;version&gt;.apk</span></li>
+    </ul>
+    <p style="margin-top:14px"><a class="btn main" href="https://github.com/plausibleCoder/insider-studio-releases/releases/latest">Open the downloads</a></p>
+  </div>
+  <div class="box">
+    <h3>Check a download</h3>
+    <p>Each release lists a SHA-256 for every file. On Windows: <code>certutil -hashfile file SHA256</code>; on a Mac: <code>shasum -a 256 file</code>.</p>
+  </div>
+  <div class="box">
+    <h3>Your progress</h3>
+    <p>The ticks are remembered in this browser only.</p>
+    <button type="button" class="reset" id="reset">Clear my ticks</button>
+  </div>
+</aside>
+</div>
+
+<section class="trouble" id="trouble">
+  <h2>If something goes wrong</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>Windows protected your PC</td><td>Click More info → Run anyway. The preview isn't paid-signed yet.</td></tr>
+      <tr><td>Mac: the app can't be opened, or "is damaged"</td><td>System Settings → Privacy &amp; Security → Open Anyway; or run the Terminal line in step 1B.</td></tr>
+      <tr><td>Android: "App not installed"</td><td>An older test copy signed differently is on the phone. Sync it first if you can (anything not synced is lost on uninstall), uninstall it, then install. Sign in and link again to get your data back.</td></tr>
+      <tr><td>The browser says "This site can't be reached" after you allow access</td><td>Insider Studio was closed while you signed in. Open it and sign in again.</td></tr>
+      <tr><td>Error 403: access_denied</td><td>You pressed Cancel in Google's window. Try again.</td></tr>
+      <tr><td>"This recovery key doesn't match"</td><td>The key belongs to a different set of copies. Use the key shown on your first device (Settings → Sync across your devices → Show recovery key).</td></tr>
+      <tr><td>Your own project: Access blocked, or redirect_uri_mismatch</td><td>Publish the app (advanced step 3), and make sure the client type is Desktop app (advanced step 4).</td></tr>
+      <tr><td>Your own project: Google hasn't verified this app</td><td>You added more than Drive's per-app access. Click Advanced → Go to (your app). Or remove the extra scopes.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="foot">Still stuck? <a href="https://github.com/plausibleCoder/insider-studio-releases/issues/new">Open an issue</a> with a screenshot.</p>
+</section>
+</div></div>
+
+<script>
+{
+  const KEY = 'insider-setup-v1';
+  const steps = [...document.querySelectorAll('.step')];
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  const n = document.getElementById('n'), pct = document.getElementById('pct'), fill = document.getElementById('fill');
+  const core = steps.filter(s => !s.closest('#own-project'));
+  document.getElementById('t').textContent = core.length;
+  const paint = () => {
+    let done = 0;
+    for (const s of steps) s.classList.toggle('on', s.querySelector('input').checked);
+    for (const s of core) if (s.querySelector('input').checked) done++;
+    n.textContent = done;
+    const p = Math.round(done / core.length * 100);
+    pct.textContent = p + '%';
+    fill.style.width = p + '%';
+  };
+  for (const s of steps) {
+    const box = s.querySelector('input');
+    box.checked = !!saved[s.id];
+    box.addEventListener('change', () => {
+      saved[s.id] = box.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* ticks just aren't remembered */ }
+      paint();
+    });
+  }
+  document.getElementById('reset').addEventListener('click', () => {
+    saved = {};
+    try { localStorage.removeItem(KEY); } catch (e) { /* nothing to clear */ }
+    for (const s of steps) s.querySelector('input').checked = false;
+    paint();
+  });
+  for (const b of document.querySelectorAll('[data-copy]')) {
+    b.addEventListener('click', async () => {
+      const el = document.getElementById(b.dataset.copy);
+      try { await navigator.clipboard.writeText(el.textContent); b.textContent = 'Copied'; }
+      catch (e) { const r = document.createRange(); r.selectNodeContents(el); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = 'Press Ctrl+C'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+    });
+  }
+  if (location.hash === '#own-project') document.getElementById('own-project').open = true;
+  paint();
+}
+</script>
+</body>
+</html>
