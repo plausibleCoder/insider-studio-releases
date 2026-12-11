@@ -18,7 +18,7 @@ No account, no subscription, no cloud.
 Not sure which Mac you have? Apple menu  → **About This Mac**: "Chip: Apple M…" works; "Processor: Intel" isn't supported yet.
 
 **[📘 Step-by-step setup guide](https://plausiblecoder.github.io/insider-studio-releases/setup/)**: install on Windows, Mac and
-Android, sign in with Google and keep your devices in sync (sign-in, sync and the Android app arrive in 0.2.0).
+Android, sign in with Google and keep your devices in sync (sign-in, sync and the Android app arrive in 0.3.0).
 
 ## Install on a Mac (3 minutes)
 
